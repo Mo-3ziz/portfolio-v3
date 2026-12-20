@@ -69,7 +69,8 @@
       "icon": "cut",
       "poster": "assets/img/work-doc-full.webp",
       "clip": "assets/video/clip-1.mp4",
-      "work": "republic-of-china"
+      "work": "republic-of-china",
+      "name_ar": "مونتاج فيديو"
     },
     {
       "name": "Short-Form Content",
@@ -78,7 +79,8 @@
       "icon": "phone",
       "poster": "assets/img/work-talkinghead.webp",
       "clip": "assets/video/clip-2.mp4",
-      "work": "dr-taleb"
+      "work": "dr-taleb",
+      "name_ar": "محتوى قصير"
     },
     {
       "name": "Long-Form Editing",
@@ -87,16 +89,18 @@
       "icon": "film",
       "poster": "assets/img/work-ad.webp",
       "clip": "assets/video/clip-3.mp4",
-      "work": "buy-2-get-1"
+      "work": "buy-2-get-1",
+      "name_ar": "مونتاج طويل"
     },
     {
-      "name": "Motion Graphics",
+      "name": "Documentary Long-Form",
       "desc": "Titles, maps, numbers, animation.",
       "target": "#work",
       "icon": "motion",
-      "poster": "assets/img/work-workout.webp",
+      "poster": "assets/img/orbit-cinematic.webp",
       "clip": "assets/video/clip-4.mp4",
-      "work": "workout-diet"
+      "work": "republic-of-china",
+      "name_ar": "وثائقيات طويلة"
     },
     {
       "name": "Visual Design",
@@ -105,7 +109,8 @@
       "icon": "type",
       "poster": "assets/img/work-greenscreen.webp",
       "clip": "assets/video/clip-5.mp4",
-      "work": "green-screen"
+      "work": "green-screen",
+      "name_ar": "تصميم بصري"
     },
     {
       "name": "Social Media Ads",
@@ -114,7 +119,8 @@
       "icon": "ad",
       "poster": "assets/img/orbit-reels.webp",
       "clip": "assets/video/clip-6.mp4",
-      "work": "vavo"
+      "work": "vavo",
+      "name_ar": "إعلانات سوشيال"
     },
     {
       "name": "YouTube Content",
@@ -123,7 +129,8 @@
       "icon": "play",
       "poster": "assets/img/orbit-reelcover.webp",
       "clip": "assets/video/clip-3.mp4",
-      "work": "dr-taleb"
+      "work": "dr-taleb",
+      "name_ar": "محتوى يوتيوب"
     },
     {
       "name": "Digital Electronics",
@@ -132,7 +139,8 @@
       "icon": "chip",
       "poster": "assets/img/orbit-graphic.webp",
       "clip": "assets/video/clip-1.mp4",
-      "work": "vavo"
+      "work": "vavo",
+      "name_ar": "إلكترونيات رقمية"
     }
   ]
 }
