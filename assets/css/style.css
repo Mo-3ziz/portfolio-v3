@@ -209,6 +209,7 @@ html[dir="rtl"] .search input{padding:0 14px 0 38px}
 .card-body h3{font-size:clamp(16px,1.4vw,19px);margin-bottom:6px}
 .card-body p{color:var(--mute);font-size:13.5px;margin:0}
 .card-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.card-tags{display:none}
 .card-tools li{font-size:9.5px;letter-spacing:.1em;color:var(--dim);border:1px solid var(--line);padding:3px 7px;border-radius:2px}
 .card-watch{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .card-watch svg{width:14px;height:14px;transition:transform .3s var(--ease)}
@@ -589,3 +590,14 @@ html[data-lang="ar"] .bay-list li.on{background:linear-gradient(270deg,rgba(30,1
 
 /* static background image replaces the animated gradient stack */
 .bgfx-grid,.bgfx-glow,.bgfx-spot{display:none!important}
+
+/* ---- v3.3 mobile header + filter chips ---- */
+@media (max-width:620px){
+  .brand-mark{display:none}
+  .chips{gap:6px;width:100%;padding-bottom:2px}
+  .chip{flex:0 1 auto;max-width:100%;padding:8px 11px;font-size:10.5px;line-height:1.35;text-align:center}
+}
+@media (max-width:900px){
+  .work-tools{width:100%;min-width:0}
+  .chips{min-width:0}
+}
