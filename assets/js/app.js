@@ -124,7 +124,10 @@
     const host = $("#orbitItems");
     const items = state.skills.orbits || [];
     host.innerHTML = "";
-    const rings = [{ r: 0.5, size: 62, speed: 26 }, { r: 0.75, size: 54, speed: 34 }, { r: 1.0, size: 46, speed: 44 }];
+    const mob = isMobile();
+    const rings = mob
+      ? [{ r: 0.56, size: 66, speed: 26 }, { r: 0.82, size: 58, speed: 34 }, { r: 1.06, size: 50, speed: 44 }]
+      : [{ r: 0.52, size: 92, speed: 26 }, { r: 0.76, size: 78, speed: 34 }, { r: 1.0, size: 66, speed: 44 }];
     const perRing = Math.ceil(items.length / rings.length);
     items.forEach((it, i) => {
       const ring = rings[Math.min(rings.length - 1, Math.floor(i / perRing))];
@@ -133,14 +136,36 @@
       b.type = "button";
       b.dataset.i = i;
       b.style.setProperty("--size", ring.size + "px");
-      b.setAttribute("aria-label", it.name);
-      b.innerHTML = ICON[it.icon] || ICON.motion;
-      b.addEventListener("pointerenter", () => showTip(it, b));
+      b.setAttribute("aria-label", it.name + " — open work");
+      const poster = it.poster || "assets/img/reel-poster.jpg";
+      b.innerHTML = `<img src="${poster}" alt="" loading="lazy" decoding="async"><span class="orb-label">${it.name}</span>`;
+      let vid = null, vTimer = null;
+      const startPreview = () => {
+        if (isMobile() || reduce || !it.clip) return;
+        vTimer = setTimeout(() => {
+          if (!vid) {
+            vid = document.createElement("video");
+            vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "auto";
+            vid.setAttribute("muted", ""); vid.setAttribute("playsinline", "");
+            vid.src = it.clip;
+            b.appendChild(vid);
+          }
+          const pr = vid.play();
+          if (pr && pr.catch) pr.catch(() => {});
+        }, 120);
+      };
+      const stopPreview = () => {
+        clearTimeout(vTimer);
+        if (vid) { try { vid.pause(); } catch (e) {} }
+      };
+      b.addEventListener("pointerenter", () => { showTip(it, b); startPreview(); });
+      b.addEventListener("pointerleave", () => { hideTip(); stopPreview(); });
       b.addEventListener("focus", () => showTip(it, b));
-      b.addEventListener("pointerleave", () => hideTip());
       b.addEventListener("blur", () => hideTip());
       b.addEventListener("click", () => {
-        const t = document.querySelector(it.target);
+        const pid = it.work;
+        if (pid && state.projects.some((p) => p.id === pid)) { openModal(pid); return; }
+        const t = document.querySelector(it.target || "#work");
         if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       });
       host.appendChild(b);
@@ -162,7 +187,7 @@
       o.angle += (dt * 0.00011 * (26 / o.ring.speed)) * slow;
       const rx = w / 2 - 44, ry = h / 2 - 44;
       const x = Math.cos(o.angle) * rx * o.ring.r;
-      const y = Math.sin(o.angle) * ry * o.ring.r * 1.7;
+      const y = Math.sin(o.angle) * ry * o.ring.r * 1.35;
       el.style.setProperty("--x", x.toFixed(1) + "px");
       el.style.setProperty("--y", y.toFixed(1) + "px");
       el.style.zIndex = String(10 + Math.round(y));
@@ -462,19 +487,25 @@
 
   const cur = { x: ptr.x, y: ptr.y, rx: ptr.x, ry: ptr.y };
   function frame() {
-    ptr.x = lerp(ptr.x, ptr.tx, 0.14);
+    ptr.x = lerp(ptr.x, ptr.tx, 0.42);
     ptr.y = lerp(ptr.y, ptr.ty, 0.14);
     if (spot) spot.style.transform = `translate3d(${ptr.tx}px,${ptr.ty}px,0)`;
     if (fine && !reduce && cursor) {
-      cur.x = lerp(cur.x, ptr.tx, 0.4); cur.y = lerp(cur.y, ptr.ty, 0.4);
-      cur.rx = lerp(cur.rx, ptr.tx, 0.16); cur.ry = lerp(cur.ry, ptr.ty, 0.16);
+      cur.x = lerp(cur.x, ptr.tx, 0.62); cur.y = lerp(cur.y, ptr.ty, 0.62);
+      cur.rx = lerp(cur.rx, ptr.tx, 0.3); cur.ry = lerp(cur.ry, ptr.ty, 0.3);
       cursor.querySelector(".cur-dot").style.transform = `translate3d(${cur.x}px,${cur.y}px,0)`;
       cursor.querySelector(".cur-ring").style.transform = `translate3d(${cur.rx}px,${cur.ry}px,0)`;
     }
     const hero = $("#hero");
     if (hero) {
-      hero.style.setProperty("--mx", ((ptr.x / innerWidth) - 0.5).toFixed(3));
-      hero.style.setProperty("--my", ((ptr.y / innerHeight) - 0.5).toFixed(3));
+      const nx = ((ptr.x / innerWidth) - 0.5).toFixed(3), ny = ((ptr.y / innerHeight) - 0.5).toFixed(3);
+      hero.style.setProperty("--mx", nx);
+      hero.style.setProperty("--my", ny);
+      const root = document.documentElement;
+      root.style.setProperty("--mx", nx);
+      root.style.setProperty("--my", ny);
+      const bgSpot = document.getElementById("bgSpot");
+      if (bgSpot) bgSpot.style.transform = `translate3d(${ptr.x.toFixed(0)}px,${ptr.y.toFixed(0)}px,0)`;
       const hp = clamp(scrollY / (innerHeight * 0.9), 0, 1);
       const sen = $("#sentinel");
       if (sen && !isMobile()) sen.style.transform = `translate3d(0,${(hp * -40).toFixed(1)}px,0) scale(${1 + hp * 0.06})`;
