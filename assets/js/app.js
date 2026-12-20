@@ -472,8 +472,15 @@
   }
 
   /* ---------- pointer / scroll motion ---------- */
-  const ptr = { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2 };
-  if (fine) addEventListener("pointermove", (e) => { ptr.tx = e.clientX; ptr.ty = e.clientY; }, { passive: true });
+  const ptr = { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2, v: 0, lastT: 0 };
+  if (fine) addEventListener("pointermove", (e) => {
+    const now = e.timeStamp || performance.now();
+    const dt = Math.max(8, now - (ptr.lastT || now));
+    const speed = Math.hypot(e.clientX - ptr.tx, e.clientY - ptr.ty) / dt;
+    ptr.v = ptr.v * 0.7 + speed * 0.3;        // smoothed pointer speed (px/ms)
+    ptr.lastT = now;
+    ptr.tx = e.clientX; ptr.ty = e.clientY;
+  }, { passive: true });
 
   const cursor = $("#cursor"), spot = $("#spotlight");
   if (fine && !reduce) {
@@ -487,12 +494,16 @@
 
   const cur = { x: ptr.x, y: ptr.y, rx: ptr.x, ry: ptr.y };
   function frame() {
-    ptr.x = lerp(ptr.x, ptr.tx, 0.42);
-    ptr.y = lerp(ptr.y, ptr.ty, 0.14);
+    const k = clamp(0.18 + ptr.v * 0.55, 0.18, 0.9);   // fast cursor => snappier follow
+    ptr.x = lerp(ptr.x, ptr.tx, k);
+    ptr.y = lerp(ptr.y, ptr.ty, k);
+    ptr.v *= 0.94;
     if (spot) spot.style.transform = `translate3d(${ptr.tx}px,${ptr.ty}px,0)`;
     if (fine && !reduce && cursor) {
-      cur.x = lerp(cur.x, ptr.tx, 0.62); cur.y = lerp(cur.y, ptr.ty, 0.62);
-      cur.rx = lerp(cur.rx, ptr.tx, 0.3); cur.ry = lerp(cur.ry, ptr.ty, 0.3);
+      const kd = clamp(k + 0.2, 0.25, 0.95);
+      cur.x = lerp(cur.x, ptr.tx, kd); cur.y = lerp(cur.y, ptr.ty, kd);
+      const kr = clamp(k * 0.55, 0.12, 0.6);
+      cur.rx = lerp(cur.rx, ptr.tx, kr); cur.ry = lerp(cur.ry, ptr.ty, kr);
       cursor.querySelector(".cur-dot").style.transform = `translate3d(${cur.x}px,${cur.y}px,0)`;
       cursor.querySelector(".cur-ring").style.transform = `translate3d(${cur.rx}px,${cur.ry}px,0)`;
     }
