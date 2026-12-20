@@ -162,7 +162,7 @@
       o.angle += (dt * 0.00011 * (26 / o.ring.speed)) * slow;
       const rx = w / 2 - 44, ry = h / 2 - 44;
       const x = Math.cos(o.angle) * rx * o.ring.r;
-      const y = Math.sin(o.angle) * ry * o.ring.r;
+      const y = Math.sin(o.angle) * ry * o.ring.r * 1.7;
       el.style.setProperty("--x", x.toFixed(1) + "px");
       el.style.setProperty("--y", y.toFixed(1) + "px");
       el.style.zIndex = String(10 + Math.round(y));
