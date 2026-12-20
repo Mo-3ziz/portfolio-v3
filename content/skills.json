@@ -67,7 +67,7 @@
       "desc": "Full edits, raw footage to master.",
       "target": "#work",
       "icon": "cut",
-      "poster": "assets/img/work-doc-full.jpg",
+      "poster": "assets/img/work-doc-full.webp",
       "clip": "assets/video/clip-1.mp4",
       "work": "republic-of-china"
     },
@@ -76,7 +76,7 @@
       "desc": "Reels, Shorts and TikTok.",
       "target": "#work",
       "icon": "phone",
-      "poster": "assets/img/work-talkinghead.png",
+      "poster": "assets/img/work-talkinghead.webp",
       "clip": "assets/video/clip-2.mp4",
       "work": "dr-taleb"
     },
@@ -85,7 +85,7 @@
       "desc": "YouTube, interviews, education.",
       "target": "#work",
       "icon": "film",
-      "poster": "assets/img/work-ad.png",
+      "poster": "assets/img/work-ad.webp",
       "clip": "assets/video/clip-3.mp4",
       "work": "buy-2-get-1"
     },
@@ -94,7 +94,7 @@
       "desc": "Titles, maps, numbers, animation.",
       "target": "#work",
       "icon": "motion",
-      "poster": "assets/img/work-workout.jpg",
+      "poster": "assets/img/work-workout.webp",
       "clip": "assets/video/clip-4.mp4",
       "work": "workout-diet"
     },
@@ -103,7 +103,7 @@
       "desc": "Thumbnails, covers, on-screen type.",
       "target": "#services",
       "icon": "type",
-      "poster": "assets/img/work-greenscreen.jpg",
+      "poster": "assets/img/work-greenscreen.webp",
       "clip": "assets/video/clip-5.mp4",
       "work": "green-screen"
     },
@@ -112,7 +112,7 @@
       "desc": "Ad cuts built for each platform.",
       "target": "#services",
       "icon": "ad",
-      "poster": "assets/img/reel-poster.jpg",
+      "poster": "assets/img/orbit-reels.webp",
       "clip": "assets/video/clip-6.mp4",
       "work": "vavo"
     },
@@ -121,18 +121,18 @@
       "desc": "The edit plus the packaging around it.",
       "target": "#services",
       "icon": "play",
-      "poster": "assets/img/work-ad.png",
-      "clip": "assets/video/clip-2.mp4",
-      "work": "vavo"
+      "poster": "assets/img/orbit-reelcover.webp",
+      "clip": "assets/video/clip-3.mp4",
+      "work": "dr-taleb"
     },
     {
       "name": "Digital Electronics",
       "desc": "FPGA, VHDL and the engineering side.",
       "target": "#skills",
       "icon": "chip",
-      "poster": "assets/img/work-talkinghead.png",
-      "clip": "assets/video/clip-3.mp4",
-      "work": "republic-of-china"
+      "poster": "assets/img/orbit-graphic.webp",
+      "clip": "assets/video/clip-1.mp4",
+      "work": "vavo"
     }
   ]
 }
