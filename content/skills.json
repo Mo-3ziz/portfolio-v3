@@ -1,11 +1,35 @@
 {
   "software": [
-    { "name": "Premiere Pro", "short": "Pr", "color": "#9999FF" },
-    { "name": "After Effects", "short": "Ae", "color": "#9999FF" },
-    { "name": "Photoshop", "short": "Ps", "color": "#31A8FF" },
-    { "name": "Illustrator", "short": "Ai", "color": "#FF9A00" },
-    { "name": "CapCut", "short": "Cc", "color": "#EFE4E2" },
-    { "name": "DaVinci Resolve", "short": "Dv", "color": "#FFB3AE" }
+    {
+      "name": "Premiere Pro",
+      "short": "Pr",
+      "color": "#9999FF"
+    },
+    {
+      "name": "After Effects",
+      "short": "Ae",
+      "color": "#9999FF"
+    },
+    {
+      "name": "Photoshop",
+      "short": "Ps",
+      "color": "#31A8FF"
+    },
+    {
+      "name": "Illustrator",
+      "short": "Ai",
+      "color": "#FF9A00"
+    },
+    {
+      "name": "CapCut",
+      "short": "Cc",
+      "color": "#EFE4E2"
+    },
+    {
+      "name": "DaVinci Resolve",
+      "short": "Dv",
+      "color": "#FFB3AE"
+    }
   ],
   "engineering": [
     "Digital Electronics",
@@ -16,19 +40,99 @@
     "ASIC Design — Fundamentals"
   ],
   "workflow": [
-    { "n": "01", "title": "DISCOVERY", "desc": "Understanding the idea, the goal and the audience." },
-    { "n": "02", "title": "CREATIVE DIRECTION", "desc": "Locking the visual style and planning the shots." },
-    { "n": "03", "title": "PRODUCTION", "desc": "The edit, motion graphics, effects and polish." },
-    { "n": "04", "title": "FINAL DELIVERY", "desc": "Review, export and handing over the final cut." }
+    {
+      "n": "01",
+      "title": "DISCOVERY",
+      "desc": "Understanding the idea, the goal and the audience."
+    },
+    {
+      "n": "02",
+      "title": "CREATIVE DIRECTION",
+      "desc": "Locking the visual style and planning the shots."
+    },
+    {
+      "n": "03",
+      "title": "PRODUCTION",
+      "desc": "The edit, motion graphics, effects and polish."
+    },
+    {
+      "n": "04",
+      "title": "FINAL DELIVERY",
+      "desc": "Review, export and handing over the final cut."
+    }
   ],
   "orbits": [
-    { "name": "Video Editing", "desc": "Full edits, raw footage to master.", "target": "#work", "icon": "cut" },
-    { "name": "Short-Form Content", "desc": "Reels, Shorts and TikTok.", "target": "#work", "icon": "phone" },
-    { "name": "Long-Form Editing", "desc": "YouTube, interviews, education.", "target": "#work", "icon": "film" },
-    { "name": "Motion Graphics", "desc": "Titles, maps, numbers, animation.", "target": "#work", "icon": "motion" },
-    { "name": "Visual Design", "desc": "Thumbnails, covers, on-screen type.", "target": "#services", "icon": "type" },
-    { "name": "Social Media Ads", "desc": "Ad cuts built for each platform.", "target": "#services", "icon": "ad" },
-    { "name": "YouTube Content", "desc": "The edit plus the packaging around it.", "target": "#services", "icon": "play" },
-    { "name": "Digital Electronics", "desc": "FPGA, VHDL and the engineering side.", "target": "#skills", "icon": "chip" }
+    {
+      "name": "Video Editing",
+      "desc": "Full edits, raw footage to master.",
+      "target": "#work",
+      "icon": "cut",
+      "poster": "assets/img/work-doc-full.jpg",
+      "clip": "assets/video/clip-1.mp4",
+      "work": "republic-of-china"
+    },
+    {
+      "name": "Short-Form Content",
+      "desc": "Reels, Shorts and TikTok.",
+      "target": "#work",
+      "icon": "phone",
+      "poster": "assets/img/work-talkinghead.png",
+      "clip": "assets/video/clip-2.mp4",
+      "work": "dr-taleb"
+    },
+    {
+      "name": "Long-Form Editing",
+      "desc": "YouTube, interviews, education.",
+      "target": "#work",
+      "icon": "film",
+      "poster": "assets/img/work-ad.png",
+      "clip": "assets/video/clip-3.mp4",
+      "work": "buy-2-get-1"
+    },
+    {
+      "name": "Motion Graphics",
+      "desc": "Titles, maps, numbers, animation.",
+      "target": "#work",
+      "icon": "motion",
+      "poster": "assets/img/work-workout.jpg",
+      "clip": "assets/video/clip-4.mp4",
+      "work": "workout-diet"
+    },
+    {
+      "name": "Visual Design",
+      "desc": "Thumbnails, covers, on-screen type.",
+      "target": "#services",
+      "icon": "type",
+      "poster": "assets/img/work-greenscreen.jpg",
+      "clip": "assets/video/clip-5.mp4",
+      "work": "green-screen"
+    },
+    {
+      "name": "Social Media Ads",
+      "desc": "Ad cuts built for each platform.",
+      "target": "#services",
+      "icon": "ad",
+      "poster": "assets/img/reel-poster.jpg",
+      "clip": "assets/video/clip-6.mp4",
+      "work": "vavo"
+    },
+    {
+      "name": "YouTube Content",
+      "desc": "The edit plus the packaging around it.",
+      "target": "#services",
+      "icon": "play",
+      "poster": "assets/img/work-ad.png",
+      "clip": "assets/video/clip-2.mp4",
+      "work": "vavo"
+    },
+    {
+      "name": "Digital Electronics",
+      "desc": "FPGA, VHDL and the engineering side.",
+      "target": "#skills",
+      "icon": "chip",
+      "poster": "assets/img/work-talkinghead.png",
+      "clip": "assets/video/clip-3.mp4",
+      "work": "republic-of-china"
+    }
   ]
 }
