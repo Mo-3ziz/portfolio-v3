@@ -146,8 +146,8 @@ html[data-lang="ar"] .shead h2 em{font-family:var(--f-ar)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .orbit-rings{position:absolute;inset:0;pointer-events:none}
 .oring{position:absolute;left:50%;top:50%;border:1px solid rgba(201,164,92,.1);border-radius:50%;transform:translate(-50%,-50%)}
-.oring.o1{width:44%;height:44%}
-.oring.o2{width:70%;height:70%;border-color:rgba(158,27,59,.16)}
+.oring.o1{width:50%;height:50%}
+.oring.o2{width:75%;height:75%;border-color:rgba(158,27,59,.16)}
 .oring.o3{width:96%;height:96%;border-style:dashed;border-color:rgba(201,164,92,.08)}
 .orbit-items{position:absolute;inset:0}
 .orb{position:absolute;left:50%;top:50%;width:var(--size,54px);height:var(--size,54px);margin:calc(var(--size,54px)/-2) 0 0 calc(var(--size,54px)/-2);
