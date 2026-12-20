@@ -1,0 +1,10 @@
+[
+  { "name": "Professional Video Editing", "desc": "A full edit from raw footage to a finished cut: structure, pacing, sound and colour.", "icon": "cut", "order": 1 },
+  { "name": "Reels & Shorts Production", "desc": "Vertical edits built for Reels, Shorts and TikTok — hook first, no dead seconds.", "icon": "phone", "order": 2 },
+  { "name": "Long-Form Video Editing", "desc": "YouTube, interviews and education: long pieces that keep the viewer to the end.", "icon": "film", "order": 3 },
+  { "name": "Motion Graphics & Animation", "desc": "Titles, maps, numbers and explainers that carry the idea instead of decorating it.", "icon": "motion", "order": 4 },
+  { "name": "Visual Design", "desc": "Thumbnails, covers and on-screen type that read in half a second.", "icon": "type", "order": 5 },
+  { "name": "Social Media Advertising", "desc": "Ad cuts with graphic call-outs, sized for each platform.", "icon": "ad", "order": 6 },
+  { "name": "Green Screen Compositing", "desc": "Keying, background replacement and effects that sit in the frame.", "icon": "layers", "order": 7 },
+  { "name": "YouTube Content Production", "desc": "From the edit to the title, description and tags that help the right audience find it.", "icon": "play", "order": 8 }
+]
