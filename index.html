@@ -72,58 +72,187 @@
       </div>
 
       <figure class="sentinel" id="sentinel" aria-hidden="true">
-        <svg viewBox="0 0 420 620" class="sentinel-svg" role="presentation">
+        <svg viewBox="0 0 420 680" class="sentinel-svg" role="presentation">
           <defs>
-            <linearGradient id="stoneG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2a1e1f"/><stop offset=".55" stop-color="#171012"/><stop offset="1" stop-color="#0c0709"/>
+            <linearGradient id="stoneG" x1=".15" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#46332f"/><stop offset=".38" stop-color="#2a1e20"/><stop offset="1" stop-color="#0d090a"/>
+            </linearGradient>
+            <linearGradient id="clothG" x1="0" y1="0" x2="1" y2=".25">
+              <stop offset="0" stop-color="#3a2a2c"/><stop offset=".45" stop-color="#1e1517"/><stop offset="1" stop-color="#100b0c"/>
+            </linearGradient>
+            <linearGradient id="faceG" x1=".15" y1="0" x2=".85" y2="1">
+              <stop offset="0" stop-color="#8a6a60"/><stop offset=".38" stop-color="#523a37"/><stop offset=".75" stop-color="#2b1c1e"/><stop offset="1" stop-color="#170f11"/>
             </linearGradient>
             <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#C9A45C"/><stop offset=".5" stop-color="#8d6f34"/><stop offset="1" stop-color="#C9A45C"/>
+              <stop offset="0" stop-color="#EBD09A"/><stop offset=".45" stop-color="#A8843F"/><stop offset="1" stop-color="#C9A45C"/>
             </linearGradient>
-            <radialGradient id="eyeG"><stop offset="0" stop-color="#FF3B6B"/><stop offset=".6" stop-color="#9E1B3B" stop-opacity=".6"/><stop offset="1" stop-color="#9E1B3B" stop-opacity="0"/></radialGradient>
-            <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#FF3B6B" stop-opacity="0"/><stop offset=".5" stop-color="#FF3B6B" stop-opacity=".85"/><stop offset="1" stop-color="#FF3B6B" stop-opacity="0"/>
+            <linearGradient id="goldVert" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E4C27E"/><stop offset=".5" stop-color="#9b7a3a"/><stop offset="1" stop-color="#C9A45C"/>
             </linearGradient>
-            <clipPath id="crownClip"><path d="M210 34 L322 104 L296 236 L124 236 L98 104 Z"/></clipPath>
+            <radialGradient id="eyeG" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FF3B6B"/><stop offset=".55" stop-color="#9E1B3B" stop-opacity=".5"/><stop offset="1" stop-color="#9E1B3B" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="rimR" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#FF3B6B" stop-opacity="0"/><stop offset=".5" stop-color="#FF3B6B" stop-opacity=".9"/><stop offset="1" stop-color="#C9A45C" stop-opacity=".35"/>
+            </linearGradient>
+            <linearGradient id="rimL" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0" stop-color="#C9A45C" stop-opacity="0"/><stop offset=".65" stop-color="#C9A45C" stop-opacity=".5"/><stop offset="1" stop-color="#C9A45C" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="haloG" cx=".5" cy=".42" r=".55">
+              <stop offset="0" stop-color="#9E1B3B" stop-opacity=".42"/><stop offset=".55" stop-color="#7A142C" stop-opacity=".13"/><stop offset="1" stop-color="#7A142C" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="nemesStripe" width="14" height="14" patternUnits="userSpaceOnUse">
+              <rect width="14" height="14" fill="#191113"/>
+              <rect y="0" width="14" height="6" fill="#2e2023"/>
+              <rect y="6" width="14" height="1.2" fill="#C9A45C" fill-opacity=".22"/>
+            </pattern>
+            <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="1.6" cy="2.4" r=".75" fill="#000" fill-opacity=".22"/>
+              <circle cx="5.2" cy="5.6" r=".6" fill="#fff" fill-opacity=".05"/>
+            </pattern>
+            <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+            <filter id="soft2"><feGaussianBlur stdDeviation="1.6"/></filter>
+            <clipPath id="bodyClip"><path d="M210 240 C152 242 104 268 88 322 C76 364 80 456 86 566 L334 566 C340 456 344 364 332 322 C316 268 268 242 210 240 Z"/></clipPath>
+            <clipPath id="clothClip"><path d="M210 34 C160 34 130 64 128 112 C126 160 120 220 110 280 C104 316 98 344 92 366 L150 378 C160 330 168 280 172 230 L176 168 L176 120 C176 96 190 86 210 86 C230 86 244 96 244 120 L244 168 L248 230 C252 280 260 330 270 378 L328 366 C322 344 316 316 310 280 C300 220 294 160 292 112 C290 64 260 34 210 34 Z"/></clipPath>
+            <clipPath id="faceClip"><path d="M210 88 C177 88 160 116 160 154 C160 200 182 232 210 232 C238 232 260 200 260 154 C260 116 243 88 210 88 Z"/></clipPath>
+            <g id="glyphAnkh" fill="none" stroke="#C9A45C" stroke-opacity=".7" stroke-width="1.7">
+              <ellipse cx="0" cy="-7" rx="4.4" ry="5.4"/><path d="M0 -1.6 L0 11 M-5.6 2 L5.6 2"/>
+            </g>
+            <g id="glyphEye" fill="none" stroke="#C9A45C" stroke-opacity=".7" stroke-width="1.6">
+              <path d="M-7 0 Q0 -5 7 0 Q0 5 -7 0 Z"/><circle cx="0" cy="0" r="1.5" fill="#C9A45C" fill-opacity=".7" stroke="none"/><path d="M-7 0 L-10 -2 M0 4 L0 8"/>
+            </g>
+            <g id="glyphSun" fill="none" stroke="#C9A45C" stroke-opacity=".7" stroke-width="1.6">
+              <circle cx="0" cy="0" r="6"/><circle cx="0" cy="0" r="1.6" fill="#C9A45C" fill-opacity=".7" stroke="none"/>
+            </g>
+            <g id="glyphWater" fill="none" stroke="#C9A45C" stroke-opacity=".7" stroke-width="1.6">
+              <path d="M-9 -3 L-4.5 1 L0 -3 L4.5 1 L9 -3 M-9 4 L-4.5 8 L0 4 L4.5 8 L9 4"/>
+            </g>
+            <g id="glyphFeather" fill="none" stroke="#C9A45C" stroke-opacity=".7" stroke-width="1.6">
+              <path d="M0 10 C-6 4 -5 -5 0 -10 C5 -5 6 4 0 10 Z"/><path d="M0 8 L0 -8"/>
+            </g>
+            <g id="glyphBird" fill="none" stroke="#C9A45C" stroke-opacity=".7" stroke-width="1.6">
+              <path d="M-8 6 C-6 -2 0 -6 6 -4 L9 -7 M-8 6 L6 6"/><path d="M-2 1 L2 5"/>
+            </g>
           </defs>
 
-          <!-- base / plinth -->
-          <g class="s-plinth">
-            <path d="M96 556 L324 556 L348 596 L72 596 Z" fill="#120c0e" stroke="url(#goldG)" stroke-width="1.2" stroke-opacity=".55"/>
-            <path d="M118 520 L302 520 L318 552 L102 552 Z" fill="#170f11" stroke="url(#goldG)" stroke-width="1" stroke-opacity=".35"/>
-            <text x="210" y="582" text-anchor="middle" class="s-hiero" fill="#C9A45C" fill-opacity=".5">𓂀 𓋹 𓇳 𓆣 𓊽</text>
+          <!-- depth: halo -->
+          <g class="s-far">
+            <ellipse cx="210" cy="300" rx="172" ry="244" fill="url(#haloG)"/>
+            <ellipse cx="210" cy="312" rx="122" ry="184" fill="none" stroke="#C9A45C" stroke-opacity=".1" stroke-width="1"/>
           </g>
 
-          <!-- shoulders / body -->
-          <path class="s-body" d="M210 236 C150 236 108 276 96 340 L84 520 L336 520 L324 340 C312 276 270 236 210 236 Z" fill="url(#stoneG)" stroke="#3a2a2c" stroke-width="1"/>
-          <!-- nemes headdress -->
-          <path d="M210 34 L322 104 L302 250 L118 250 L98 104 Z" fill="#191113" stroke="url(#goldG)" stroke-width="1.4"/>
-          <g clip-path="url(#crownClip)">
-            <path d="M120 60 L300 60 M120 96 L300 96 M120 132 L300 132" stroke="#C9A45C" stroke-opacity=".22" stroke-width="1"/>
-            <path d="M150 34 L150 250 M180 34 L180 250 M240 34 L240 250 M270 34 L270 250" stroke="#C9A45C" stroke-opacity=".12" stroke-width="1"/>
+          <!-- mid: plinth -->
+          <g class="s-mid">
+            <path d="M84 566 L336 566 L354 612 L66 612 Z" fill="#120c0e" stroke="url(#goldVert)" stroke-width="1.3" stroke-opacity=".5"/>
+            <path d="M96 612 L324 612 L330 630 L90 630 Z" fill="#0d0809" stroke="#C9A45C" stroke-opacity=".22" stroke-width="1"/>
+            <path d="M104 532 L316 532 L330 562 L90 562 Z" fill="#150e10" stroke="#C9A45C" stroke-opacity=".26" stroke-width="1"/>
+            <g opacity=".85">
+              <use href="#glyphAnkh" x="140" y="594"/><use href="#glyphEye" x="176" y="594"/>
+              <use href="#glyphSun" x="210" y="594"/><use href="#glyphWater" x="244" y="594"/>
+              <use href="#glyphFeather" x="278" y="594"/>
+            </g>
           </g>
-          <!-- face -->
-          <path d="M210 92 C176 92 158 120 158 158 C158 200 180 226 210 226 C240 226 262 200 262 158 C262 120 244 92 210 92 Z" fill="#1d1416" stroke="#3d2c2e" stroke-width="1"/>
-          <!-- beard line -->
-          <path d="M176 176 C186 206 234 206 244 176" fill="none" stroke="#C9A45C" stroke-opacity=".35" stroke-width="1.2"/>
-          <!-- eyes -->
-          <g class="s-eyes">
-            <ellipse cx="188" cy="156" rx="17" ry="9" fill="url(#eyeG)" opacity=".85"/>
-            <ellipse cx="232" cy="156" rx="17" ry="9" fill="url(#eyeG)" opacity=".85"/>
-            <ellipse cx="188" cy="156" rx="4.5" ry="3.4" fill="#FFD9E2"/>
-            <ellipse cx="232" cy="156" rx="4.5" ry="3.4" fill="#FFD9E2"/>
+
+          <!-- mid: torso -->
+          <g class="s-mid">
+            <path d="M210 240 C152 242 104 268 88 322 C76 364 80 456 86 566 L334 566 C340 456 344 364 332 322 C316 268 268 242 210 240 Z" fill="url(#stoneG)" stroke="#3b2b2d" stroke-width="1.1"/>
+            <g clip-path="url(#bodyClip)">
+              <rect x="70" y="240" width="280" height="330" fill="url(#grain)" opacity=".9"/>
+              <!-- left side shadow, right rim warmth -->
+              <path d="M70 240 L196 240 L150 566 L70 566 Z" fill="#000" fill-opacity=".34"/>
+              <path d="M350 240 L286 240 L322 566 L350 566 Z" fill="#000" fill-opacity=".16"/>
+              <path d="M300 250 L338 320 L334 566 L300 566 Z" fill="#9E1B3B" fill-opacity=".07"/>
+              <!-- usekh collar -->
+              <g fill="none" stroke="url(#goldVert)" stroke-linecap="round">
+                <path d="M126 264 Q210 330 294 264" stroke-width="2.4" stroke-opacity=".6"/>
+                <path d="M118 284 Q210 362 302 284" stroke-width="1.7" stroke-opacity=".42"/>
+                <path d="M112 306 Q210 396 308 306" stroke-width="1.2" stroke-opacity=".28"/>
+              </g>
+              <!-- carved chest outline -->
+              <path d="M110 344 Q210 372 310 344" fill="none" stroke="#C9A45C" stroke-opacity=".16" stroke-width="1.2"/>
+              <!-- inscription column -->
+              <rect x="184" y="344" width="52" height="188" fill="#0b0708" fill-opacity=".5" stroke="#C9A45C" stroke-opacity=".26" stroke-width="1"/>
+              <use href="#glyphEye" x="210" y="366"/><use href="#glyphAnkh" x="210" y="398"/>
+              <use href="#glyphBird" x="210" y="428"/><use href="#glyphWater" x="210" y="458"/>
+              <use href="#glyphSun" x="210" y="488"/><use href="#glyphFeather" x="210" y="514"/>
+              <!-- side registers -->
+              <g opacity=".5">
+                <use href="#glyphAnkh" x="150" y="372"/><use href="#glyphWater" x="150" y="410"/>
+                <use href="#glyphFeather" x="150" y="448"/>
+                <use href="#glyphSun" x="270" y="372"/><use href="#glyphAnkh" x="270" y="410"/>
+                <use href="#glyphBird" x="270" y="448"/>
+              </g>
+              <!-- carved relief edge -->
+              <path d="M96 330 C90 400 92 480 96 560" fill="none" stroke="#C9A45C" stroke-opacity=".18" stroke-width="1.1"/>
+              <path d="M324 330 C330 400 328 480 324 560" fill="none" stroke="#C9A45C" stroke-opacity=".12" stroke-width="1.1"/>
+            </g>
           </g>
-          <!-- nemes stripes -->
-          <g class="s-stripes" stroke="#C9A45C" stroke-opacity=".45" stroke-width="1.1" fill="none">
-            <path d="M118 250 L112 330 M302 250 L308 330"/>
+
+          <!-- near: head, headdress, face -->
+          <g class="s-near">
+            <path d="M210 34 C160 34 130 64 128 112 C126 160 120 220 110 280 C104 316 98 344 92 366 L150 378 C160 330 168 280 172 230 L176 168 L176 120 C176 96 190 86 210 86 C230 86 244 96 244 120 L244 168 L248 230 C252 280 260 330 270 378 L328 366 C322 344 316 316 310 280 C300 220 294 160 292 112 C290 64 260 34 210 34 Z" fill="url(#clothG)" stroke="#4a3739" stroke-width="1.1"/>
+            <g clip-path="url(#clothClip)">
+              <rect x="80" y="30" width="260" height="360" fill="url(#nemesStripe)" opacity=".85"/>
+              <path d="M92 366 L150 378 L172 230 L128 112 Z" fill="#000" fill-opacity=".26"/>
+              <path d="M328 366 L270 378 L248 230 L292 112 Z" fill="#000" fill-opacity=".14"/>
+              <path d="M300 90 L336 140 L318 300 L292 300 Z" fill="#9E1B3B" fill-opacity=".1"/>
+            </g>
+            <path d="M176 168 L172 230 C168 280 160 330 150 378" fill="none" stroke="#C9A45C" stroke-opacity=".4" stroke-width="1.3"/>
+            <path d="M244 168 L248 230 C252 280 260 330 270 378" fill="none" stroke="#C9A45C" stroke-opacity=".3" stroke-width="1.3"/>
+
+            <!-- face block (slightly enlarged for presence) -->
+            <g transform="translate(210 160) scale(1.1) translate(-210 -160)">
+              <path d="M210 88 C177 88 160 116 160 154 C160 200 182 232 210 232 C238 232 260 200 260 154 C260 116 243 88 210 88 Z" fill="url(#faceG)" stroke="#4a3739" stroke-width="1"/>
+              <g clip-path="url(#faceClip)">
+                <rect x="150" y="80" width="120" height="160" fill="url(#grain)" opacity=".75"/>
+                <path d="M160 120 C164 180 180 218 210 232 C182 230 160 196 160 154 Z" fill="#000" fill-opacity=".3"/>
+                <path d="M260 116 C256 178 240 218 210 232 C244 222 262 190 260 154 Z" fill="#000" fill-opacity=".1"/>
+                <path d="M236 96 C252 116 260 140 260 158 C258 132 248 110 236 96 Z" fill="#FF3B6B" fill-opacity=".18"/>
+              </g>
+              <!-- brow band -->
+              <path d="M164 112 Q210 96 256 112 L256 126 Q210 110 164 126 Z" fill="#C9A45C" fill-opacity=".4" stroke="#E4C27E" stroke-opacity=".5" stroke-width="1"/>
+              <!-- brows -->
+              <path d="M170 138 Q186 131 202 136" fill="none" stroke="#0a0708" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M218 136 Q234 131 250 138" fill="none" stroke="#0a0708" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- eyes -->
+              <g class="s-eyes">
+                <ellipse cx="186" cy="156" rx="14" ry="7" fill="url(#eyeG)" opacity="1"/>
+                <ellipse cx="234" cy="156" rx="14" ry="7" fill="url(#eyeG)" opacity="1"/>
+                <path d="M168 156 Q186 147 204 156 Q186 163 168 156 Z" fill="#080506" stroke="#C9A45C" stroke-opacity=".6" stroke-width="1"/>
+                <path d="M252 156 Q234 147 216 156 Q234 163 252 156 Z" fill="#080506" stroke="#C9A45C" stroke-opacity=".6" stroke-width="1"/>
+                <path d="M168 156 L154 152" fill="none" stroke="#080506" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M252 156 L266 152" fill="none" stroke="#080506" stroke-width="2.6" stroke-linecap="round"/>
+                <ellipse cx="186" cy="156" rx="3.4" ry="2.8" fill="#FFE6EC"/>
+                <ellipse cx="234" cy="156" rx="3.4" ry="2.8" fill="#FFE6EC"/>
+              </g>
+              <!-- nose -->
+              <path d="M210 152 L210 184" fill="none" stroke="#0a0708" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M202 188 Q210 192 218 188" fill="none" stroke="#0a0708" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+              <path d="M204 154 Q200 172 203 186" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2.4"/>
+              <!-- mouth -->
+              <path d="M196 206 Q210 211 224 206" fill="none" stroke="#0a0708" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M198 214 Q210 217 222 214" fill="none" stroke="#C9A45C" stroke-opacity=".12" stroke-width="1.6"/>
+              <path d="M178 168 C182 190 190 208 200 218" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="3"/>
+              <path d="M210 226 C196 224 186 216 180 204" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2.5"/>
+              <!-- carved cheek lines -->
+              <path d="M174 178 Q180 202 194 216" fill="none" stroke="#C9A45C" stroke-opacity=".1" stroke-width="1.2"/>
+              <path d="M246 178 Q240 202 226 216" fill="none" stroke="#C9A45C" stroke-opacity=".1" stroke-width="1.2"/>
+              <!-- uraeus -->
+              <path d="M210 116 C203 108 203 98 210 94 C217 98 217 108 210 116 Z" fill="#C9A45C" fill-opacity=".6" stroke="#E4C27E" stroke-opacity=".85" stroke-width="1"/>
+              <circle cx="210" cy="101" r="1.7" fill="#FF3B6B"/>
+              <!-- false beard -->
+              <path d="M198 218 L222 218 L218 306 C218 313 202 313 202 306 Z" fill="#171013" stroke="#C9A45C" stroke-opacity=".45" stroke-width="1.2"/>
+              <g stroke="#C9A45C" stroke-opacity=".3" stroke-width="1">
+                <path d="M199 236 L221 236"/><path d="M199 254 L221 254"/><path d="M200 272 L220 272"/><path d="M201 290 L219 290"/>
+              </g>
+            </g>
+
+            <!-- chin shadow on chest -->
+            <ellipse cx="210" cy="300" rx="52" ry="16" fill="#000" fill-opacity=".28" filter="url(#soft)"/>
+            <!-- rim lights -->
+            <path d="M292 114 C300 220 320 300 332 366" fill="none" stroke="url(#rimR)" stroke-width="2.6" opacity=".45" filter="url(#soft2)"/>
+            <path d="M128 114 C120 220 96 300 88 366" fill="none" stroke="url(#rimL)" stroke-width="2" opacity=".4" filter="url(#soft2)"/>
           </g>
-          <!-- chest ornament -->
-          <g class="s-ornament" fill="none" stroke="url(#goldG)" stroke-width="1.2" stroke-opacity=".6">
-            <path d="M210 268 L246 300 L210 356 L174 300 Z"/>
-            <circle cx="210" cy="304" r="9" fill="#9E1B3B" fill-opacity=".5" stroke="#C9A45C" stroke-opacity=".8"/>
-          </g>
-          <!-- rim light -->
-          <path class="s-rim" d="M210 236 C150 236 108 276 96 340 L84 520" fill="none" stroke="url(#rimG)" stroke-width="2.5"/>
         </svg>
         <span class="sentinel-base" aria-hidden="true"></span>
       </figure>
