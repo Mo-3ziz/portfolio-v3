@@ -7,7 +7,7 @@
       "Long-Form Video",
       "Religious & Documentary"
     ],
-    "thumb": "assets/img/work-doc-full.jpg",
+    "thumb": "assets/img/work-doc-full.webp",
     "video": "",
     "description": "Maps, graphics and subtitles over historical archive material — a full documentary episode built from raw archive.",
     "goal": "Take scattered historical material and turn it into one continuous narrative a viewer can follow without getting lost.",
@@ -29,7 +29,7 @@
       "Long-Form Video",
       "Educational Content"
     ],
-    "thumb": "assets/img/work-talkinghead.png",
+    "thumb": "assets/img/work-talkinghead.webp",
     "video": "",
     "description": "Cutting the mistakes and the pauses, cleaning sound and image, and setting on-screen text that carries the argument.",
     "goal": "Keep the speaker's authority while removing everything that slows the viewer down.",
@@ -51,7 +51,7 @@
       "Short-Form Content",
       "Real Estate & Commercial"
     ],
-    "thumb": "assets/img/work-ad.png",
+    "thumb": "assets/img/work-ad.webp",
     "video": "",
     "description": "Short product ad with graphic call-outs, built to land the offer in the first three seconds.",
     "goal": "Make a simple offer impossible to scroll past without shouting.",
@@ -94,7 +94,7 @@
       "Short-Form Content",
       "Sports & Fitness"
     ],
-    "thumb": "assets/img/work-workout.jpg",
+    "thumb": "assets/img/work-workout.webp",
     "video": "",
     "description": "Fitness promo: fast cuts, heavy Arabic type, graphic call-outs on the beat.",
     "goal": "Turn a training programme into something that feels like it already works before you start.",
@@ -116,7 +116,7 @@
       "Short-Form Content",
       "Green Screen Editing"
     ],
-    "thumb": "assets/img/work-greenscreen.jpg",
+    "thumb": "assets/img/work-greenscreen.webp",
     "video": "",
     "description": "Motivational promo: keyed green screen, animated graphics and type composited over it.",
     "goal": "Put the speaker inside a world instead of in front of a wall.",
