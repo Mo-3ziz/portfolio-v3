@@ -126,11 +126,16 @@
     host.innerHTML = "";
     const mob = isMobile();
     const rings = mob
-      ? [{ r: 0.56, size: 66, speed: 26 }, { r: 0.82, size: 58, speed: 34 }, { r: 1.06, size: 50, speed: 44 }]
-      : [{ r: 0.52, size: 92, speed: 26 }, { r: 0.76, size: 78, speed: 34 }, { r: 1.0, size: 66, speed: 44 }];
-    const perRing = Math.ceil(items.length / rings.length);
+      ? [{ r: 0.54, size: 66, speed: 26 }, { r: 0.78, size: 56, speed: 34 }, { r: 1.0, size: 48, speed: 44 }]
+      : [{ r: 0.5, size: 104, speed: 26 }, { r: 0.73, size: 88, speed: 34 }, { r: 0.96, size: 74, speed: 44 }];
+    const counts = rings.map(() => 0);
+    items.forEach((_, i) => { counts[i % rings.length] += 1; });
+    const seen = rings.map(() => 0);
+    const ringStart = [0.42, 1.48, 2.62];
     items.forEach((it, i) => {
-      const ring = rings[Math.min(rings.length - 1, Math.floor(i / perRing))];
+      const ri = i % rings.length;
+      const ring = rings[ri];
+      const idx = seen[ri]++;
       const b = document.createElement("button");
       b.className = "orb";
       b.type = "button";
@@ -145,7 +150,8 @@
         vTimer = setTimeout(() => {
           if (!vid) {
             vid = document.createElement("video");
-            vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "auto";
+            vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "none";
+            vid.poster = poster;
             vid.setAttribute("muted", ""); vid.setAttribute("playsinline", "");
             vid.src = it.clip;
             b.appendChild(vid);
@@ -169,40 +175,42 @@
         if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       });
       host.appendChild(b);
-      b._orbit = { ring, angle: (i / perRing) * Math.PI * 2 + (i % 3) * 0.4 };
+      b._orbit = { ring, angle: (idx / counts[ri]) * Math.PI * 2 + ringStart[ri] };
     });
     layoutOrbit(0);
-    animateOrbit();
   }
 
-  let orbitT = 0, orbitPaused = null;
+  let orbitT = 0, orbitPaused = null, orbitW = 0, orbitH = 0;
   function layoutOrbit(dt) {
     const box = $("#orbitSystem");
     if (!box) return;
     const w = box.clientWidth, h = box.clientHeight;
-    const base = Math.min(w, h) / 2;
+    const mob = isMobile();
+    const rx = Math.max(60, w / 2 - (mob ? 34 : 56));
+    const ry = Math.max(60, h / 2 - (mob ? 34 : 48));
+    if (w !== orbitW || h !== orbitH) {
+      orbitW = w; orbitH = h;
+      const fr = mob ? [0.54, 0.78, 1.0] : [0.5, 0.73, 0.96];
+      $$(".oring", box).forEach((el, i) => {
+        const f = fr[Math.min(fr.length - 1, i)];
+        el.style.width = (2 * rx * f).toFixed(1) + "px";
+        el.style.height = (2 * ry * f).toFixed(1) + "px";
+      });
+    }
     $$(".orb", box).forEach((el) => {
       const o = el._orbit; if (!o) return;
       const slow = orbitPaused === el ? 0.12 : 1;
       o.angle += (dt * 0.00011 * (26 / o.ring.speed)) * slow;
-      const rx = w / 2 - 44, ry = h / 2 - 44;
       const x = Math.cos(o.angle) * rx * o.ring.r;
-      const y = Math.sin(o.angle) * ry * o.ring.r * 1.35;
-      el.style.setProperty("--x", x.toFixed(1) + "px");
-      el.style.setProperty("--y", y.toFixed(1) + "px");
-      el.style.zIndex = String(10 + Math.round(y));
+      const y = Math.sin(o.angle) * ry * o.ring.r;
+      const xt = x.toFixed(0), yt = y.toFixed(0);
+      if (el._xt !== xt) { el._xt = xt; el.style.setProperty("--x", xt + "px"); }
+      if (el._yt !== yt) { el._yt = yt; el.style.setProperty("--y", yt + "px"); }
+      const zi = String(10 + Math.round(y / 6));
+      if (el._z !== zi) { el._z = zi; el.style.zIndex = zi; }
     });
   }
-  function animateOrbit() {
-    if (reduce) { layoutOrbit(0); return; }
-    let last = performance.now();
-    const step = (t) => {
-      const dt = Math.min(48, t - last); last = t;
-      layoutOrbit(dt);
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
+  function animateOrbit() { /* driven by the single main rAF loop */ }
   function showTip(it, el) {
     orbitPaused = el;
     const tip = $("#orbitTip");
@@ -241,7 +249,7 @@
     card.className = "card rv";
     card.dataset.id = p.id;
     const media = p.thumb
-      ? `<img src="${p.thumb}" alt="${p.title}" loading="lazy" decoding="async">`
+      ? `<img src="${p.thumb}" alt="${p.title}" width="800" height="500" loading="lazy" decoding="async">`
       : `<div class="card-poster"><div><b>${(p.title.split("—")[0] || p.title).trim()}</b><i>BRAND FILM</i></div></div>`;
     card.innerHTML = `
       <div class="card-media">${media}<span class="card-cat">${p.category}</span></div>
@@ -268,7 +276,23 @@
     });
     list.forEach((p) => host.appendChild(projectCard(p)));
     $("#worksEmpty").hidden = list.length > 0;
+    balanceWorks();
     initReveals();
+  }
+
+  function balanceWorks() {
+    const host = $("#works");
+    if (!host) return;
+    const kids = Array.from(host.children);
+    kids.forEach((k) => k.classList.remove("wide"));
+    if (!kids.length) return;
+    const cols = getComputedStyle(host).gridTemplateColumns.split(" ").filter(Boolean).length;
+    if (cols < 3) return;
+    const rem = kids.length % cols;
+    if (!rem) return;
+    const span = Math.floor(cols / rem);
+    if (span < 2) return;
+    kids.slice(kids.length - rem).forEach((k) => k.classList.add("wide"));
   }
 
   /* ---------- modal ---------- */
@@ -493,40 +517,72 @@
   }
 
   const cur = { x: ptr.x, y: ptr.y, rx: ptr.x, ry: ptr.y };
-  function frame() {
+  const elHero = $("#hero"), elSent = $("#sentinel"), elEyes = $(".s-eyes"),
+        elBar = $("#scrollBar i"), elBgSpot = $("#bgSpot");
+  const elDot = cursor ? cursor.querySelector(".cur-dot") : null;
+  const elRing = cursor ? cursor.querySelector(".cur-ring") : null;
+  let lastNx = "x", lastNy = "x", lastT = 0, lastBarT = 0, lastBarW = -1;
+  let orbitVisible = true, heroVisible = true, partStep = null;
+  if ("IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (e.target.id === "orbit") orbitVisible = e.isIntersecting;
+        else if (e.target.id === "hero") heroVisible = e.isIntersecting;
+      });
+    }, { rootMargin: "180px" });
+    if (elHero) vio.observe(elHero);
+    const oEl = $("#orbit"); if (oEl) vio.observe(oEl);
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    const dt = Math.min(48, t - lastT || 16);
+    lastT = t;
+    if (!fine) {                              // touch devices: no cursor work at all
+      if (t - lastBarT > 120) {
+        lastBarT = t;
+        const dh0 = document.documentElement.scrollHeight - innerHeight;
+        const w0 = Math.round((dh0 > 0 ? scrollY / dh0 : 0) * 1000) / 10;
+        if (elBar && w0 !== lastBarW) { lastBarW = w0; elBar.style.width = w0 + "%"; }
+      }
+      if (orbitVisible && !reduce) layoutOrbit(dt);
+      return;
+    }
     const k = clamp(0.18 + ptr.v * 0.55, 0.18, 0.9);   // fast cursor => snappier follow
     ptr.x = lerp(ptr.x, ptr.tx, k);
     ptr.y = lerp(ptr.y, ptr.ty, k);
     ptr.v *= 0.94;
     if (spot) spot.style.transform = `translate3d(${ptr.tx}px,${ptr.ty}px,0)`;
-    if (fine && !reduce && cursor) {
+    if (!reduce && cursor) {
       const kd = clamp(k + 0.2, 0.25, 0.95);
       cur.x = lerp(cur.x, ptr.tx, kd); cur.y = lerp(cur.y, ptr.ty, kd);
       const kr = clamp(k * 0.55, 0.12, 0.6);
       cur.rx = lerp(cur.rx, ptr.tx, kr); cur.ry = lerp(cur.ry, ptr.ty, kr);
-      cursor.querySelector(".cur-dot").style.transform = `translate3d(${cur.x}px,${cur.y}px,0)`;
-      cursor.querySelector(".cur-ring").style.transform = `translate3d(${cur.rx}px,${cur.ry}px,0)`;
+      if (elDot) elDot.style.transform = `translate3d(${cur.x}px,${cur.y}px,0)`;
+      if (elRing) elRing.style.transform = `translate3d(${cur.rx}px,${cur.ry}px,0)`;
     }
-    const hero = $("#hero");
-    if (hero) {
+    if (elHero) {
       const nx = ((ptr.x / innerWidth) - 0.5).toFixed(3), ny = ((ptr.y / innerHeight) - 0.5).toFixed(3);
-      hero.style.setProperty("--mx", nx);
-      hero.style.setProperty("--my", ny);
-      const root = document.documentElement;
-      root.style.setProperty("--mx", nx);
-      root.style.setProperty("--my", ny);
-      const bgSpot = document.getElementById("bgSpot");
-      if (bgSpot) bgSpot.style.transform = `translate3d(${ptr.x.toFixed(0)}px,${ptr.y.toFixed(0)}px,0)`;
-      const hp = clamp(scrollY / (innerHeight * 0.9), 0, 1);
-      const sen = $("#sentinel");
-      if (sen && !isMobile()) sen.style.transform = `translate3d(0,${(hp * -40).toFixed(1)}px,0) scale(${1 + hp * 0.06})`;
-      const glow = $(".s-eyes");
-      if (glow) glow.style.opacity = String(0.35 + hp * 0.65);
+      if (nx !== lastNx || ny !== lastNy) {
+        lastNx = nx; lastNy = ny;
+        elHero.style.setProperty("--mx", nx);
+        elHero.style.setProperty("--my", ny);
+        const root = document.documentElement;
+        root.style.setProperty("--mx", nx);
+        root.style.setProperty("--my", ny);
+        if (elBgSpot) elBgSpot.style.transform = `translate3d(${ptr.x.toFixed(0)}px,${ptr.y.toFixed(0)}px,0)`;
+      }
+      if (elSent && !isMobile()) {
+        const hp = clamp(scrollY / (innerHeight * 0.9), 0, 1);
+        elSent.style.transform = `translate3d(0,${(hp * -40).toFixed(1)}px,0) scale(${1 + hp * 0.06})`;
+        if (elEyes) elEyes.style.opacity = String(0.35 + hp * 0.65);
+      }
     }
     const docH = document.documentElement.scrollHeight - innerHeight;
-    const bar = $("#scrollBar i");
-    if (bar) bar.style.width = ((docH > 0 ? scrollY / docH : 0) * 100).toFixed(2) + "%";
-    requestAnimationFrame(frame);
+    const barW = Math.round((docH > 0 ? scrollY / docH : 0) * 1000) / 10;
+    if (elBar && barW !== lastBarW) { lastBarW = barW; elBar.style.width = barW + "%"; }
+    if (orbitVisible && !reduce) layoutOrbit(dt);
+    if (heroVisible && partStep && !reduce) partStep(t);
   }
   requestAnimationFrame(frame);
 
@@ -534,41 +590,49 @@
   function initParticles() {
     const c = $("#particles");
     if (!c || reduce) return;
-    const ctx = c.getContext("2d");
+    const ctx = c.getContext("2d", { alpha: true });
     let w, h, dpr, dots = [];
-    const count = () => (innerWidth < 700 ? 26 : 64);
+    const count = () => (innerWidth < 700 ? 12 : 24);
+    // one pre-rendered glow sprite, reused for every particle
+    const S = 64, sprite = document.createElement("canvas");
+    sprite.width = S; sprite.height = S;
+    const sctx = sprite.getContext("2d");
+    const g = sctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    g.addColorStop(0, "rgba(255,140,165,1)");
+    g.addColorStop(.4, "rgba(255,120,150,.45)");
+    g.addColorStop(1, "rgba(255,59,107,0)");
+    sctx.fillStyle = g; sctx.beginPath(); sctx.arc(S / 2, S / 2, S / 2, 0, Math.PI * 2); sctx.fill();
     function size() {
       dpr = Math.min(2, devicePixelRatio || 1);
-      w = c.width = c.offsetWidth * dpr;
-      h = c.height = c.offsetHeight * dpr;
+      w = c.width = Math.round(c.offsetWidth * dpr);
+      h = c.height = Math.round(c.offsetHeight * dpr);
       dots = Array.from({ length: count() }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        r: (Math.random() * 1.6 + 0.4) * dpr,
+        r: (Math.random() * 1.6 + 0.5) * dpr,
         vx: (Math.random() - 0.5) * 0.12 * dpr,
         vy: (-Math.random() * 0.16 - 0.03) * dpr,
-        a: Math.random() * 0.5 + 0.15
+        a: Math.random() * 0.45 + 0.15
       }));
     }
     size();
-    addEventListener("resize", size);
-    let last = 0;
-    function draw(t) {
-      if (t - last < 33) { requestAnimationFrame(draw); return; }
-      last = t;
+    addEventListener("resize", size, { passive: true });
+    let acc = 0;
+    partStep = (t) => {
+      if (t - acc < 33) return;              // 30fps is plenty for drifting dots
+      acc = t;
       ctx.clearRect(0, 0, w, h);
-      dots.forEach((d) => {
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
         d.x += d.vx; d.y += d.vy;
-        if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
-        if (d.x < -10) d.x = w + 10; if (d.x > w + 10) d.x = -10;
-        const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 6);
-        g.addColorStop(0, `rgba(255,120,150,${d.a})`);
-        g.addColorStop(1, "rgba(255,59,107,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r * 6, 0, Math.PI * 2); ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
+        if (d.y < -12) { d.y = h + 12; d.x = Math.random() * w; }
+        if (d.x < -12) d.x = w + 12;
+        if (d.x > w + 12) d.x = -12;
+        const s2 = d.r * 11;
+        ctx.globalAlpha = d.a;
+        ctx.drawImage(sprite, d.x - s2 / 2, d.y - s2 / 2, s2, s2);
+      }
+      ctx.globalAlpha = 1;
+    };
   }
 
   /* ---------- language ---------- */
@@ -607,6 +671,8 @@
     $$("#navLinks a").forEach((a) => a.addEventListener("click", () => {
       nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
     }));
+    let bT = null;
+    addEventListener("resize", () => { clearTimeout(bT); bT = setTimeout(balanceWorks, 180); }, { passive: true });
     const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
     onScroll(); addEventListener("scroll", onScroll, { passive: true });
 
