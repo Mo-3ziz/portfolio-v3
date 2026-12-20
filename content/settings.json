@@ -1,0 +1,25 @@
+{
+  "name": "Mohammed Aziz",
+  "professional_name": "Eng. Mohammed Aziz",
+  "title": "Video Editor | Motion Graphics Designer | Digital Electronics Engineer",
+  "tagline": "Crafting Visual Experiences.",
+  "tagline_sub": "Video Editing. Motion Graphics. Creative Visuals.",
+  "intro": "A Digital Electronics Engineer and Creative Video Editor with 4+ years of experience in video editing, visual storytelling, motion graphics and digital content production.",
+  "email": "mohammedaziz.eg@gmail.com",
+  "whatsapp": "201098972193",
+  "photo": "",
+  "about": {
+    "heading": "BEHIND THE CREATIVE MIND",
+    "body_1": "I'm a digital electronics engineer working in video editing, visual content production, design and motion graphics.",
+    "body_2": "More than four years of creative work turning ideas into visual content that holds together: strong storytelling, clean execution, and detail that survives scrutiny.",
+    "body_3": "The engineering side isn't a footnote — it's how I work: structured thinking, technical detail, and systems that keep a project predictable instead of accidental."
+  },
+  "socials": [
+    { "label": "Email", "value": "mohammedaziz.eg@gmail.com", "url": "mailto:mohammedaziz.eg@gmail.com", "icon": "mail" },
+    { "label": "LinkedIn", "value": "in/mohammed-aziz-8a527a28b", "url": "https://www.linkedin.com/in/mohammed-aziz-8a527a28b/", "icon": "linkedin" },
+    { "label": "WhatsApp", "value": "+20 109 897 2193", "url": "https://wa.me/201098972193", "icon": "whatsapp" },
+    { "label": "Behance", "value": "behance.net/65062d65", "url": "https://www.behance.net/65062d65", "icon": "behance" },
+    { "label": "Mostaql", "value": "mostaql.com/u/m_3ziz", "url": "https://mostaql.com/u/m_3ziz/portfolio", "icon": "link" }
+  ],
+  "form_endpoint": ""
+}
