@@ -17,15 +17,15 @@
     "nav.work": "الأعمال", "nav.showcase": "غرفة العرض", "nav.services": "الخدمات",
     "nav.about": "عني", "nav.contact": "تواصل", "nav.hire": "يلا نشتغل",
     "hero.eyebrow": "م. محمد عزيز", "hero.tagline": "أصنع تجارب بصرية.",
-    "hero.sub": "مونتاج. موشن جرافيك. صور بصرية إبداعية.",
+    "hero.sub": "مونتاج فيديو، موشن جرافيك، ومحتوى بصري إبداعي.",
     "hero.intro": "مهندس إلكترونيات رقمية ومونتير محتوى بصري بخبرة تتجاوز أربع سنوات في المونتاج والسرد البصري والموشن جرافيك وإنتاج المحتوى الرقمي.",
     "hero.cta1": "شوف أعمالي", "hero.cta2": "يلا نشتغل مع بعض",
     "orbit.kicker": "٠٢ / المدار", "orbit.title": "كل مجال بشتغل فيه، في نظام واحد.",
-    "orbit.lead": "قف على أي أيقونة تهدّي حركتها، تعرف بتغطي إيه، وتنقل على الشغل وراها.",
+    "orbit.lead": "قف على أي أيقونة تهدّي حركتها، تعرف بتغطي إيه، وتنقلك على الشغل المرتبط بيها.",
     "orbit.tipLink": "شوف الأعمال المرتبطة",
     "work.kicker": "٠٣ / الأعمال", "work.title1": "أعمال مختارة", "work.title2": "الفن ورا كل فريم.",
     "work.search": "ابحث في الأعمال…", "work.empty": "مفيش أعمال مطابقة للفلتر ده.",
-    "show.kicker": "٠٤ / غرفة العرض", "show.title1": "غرفة المونتاج", "show.title2": "اختار مشروع، والشاشة تتبعك.",
+    "show.kicker": "٠٤ / غرفة العرض", "show.title1": "غرفة المونتاج", "show.title2": "اختار مشروع والشاشة تتبعه.",
     "svc.kicker": "٠٥ / الخدمات", "svc.title1": "بشتغل إيه", "svc.title2": "أحوّل الأفكار لتجارب بصرية.",
     "skills.kicker": "٠٦ / الأدوات", "skills.title1": "العدة", "skills.title2": "البرامج ورا الشغل.",
     "skills.engTitle": "الجانب الهندسي", "skills.engLead": "الإلكترونيات الرقمية مش هامش — دي طريقة التفكير ورا المونتاج.",
@@ -141,9 +141,10 @@
       b.type = "button";
       b.dataset.i = i;
       b.style.setProperty("--size", ring.size + "px");
-      b.setAttribute("aria-label", it.name + " — open work");
+      const orbName = state.lang === "ar" && it.name_ar ? it.name_ar : it.name;
+      b.setAttribute("aria-label", orbName + " — open work");
       const poster = it.poster || "assets/img/reel-poster.jpg";
-      b.innerHTML = `<img src="${poster}" alt="" loading="lazy" decoding="async"><span class="orb-label">${it.name}</span>`;
+      b.innerHTML = `<img src="${poster}" alt="" loading="lazy" decoding="async"><span class="orb-label">${orbName}</span>`;
       let vid = null, vTimer = null;
       const startPreview = () => {
         if (isMobile() || reduce || !it.clip) return;
@@ -214,7 +215,7 @@
   function showTip(it, el) {
     orbitPaused = el;
     const tip = $("#orbitTip");
-    $("#tipName").textContent = it.name;
+    $("#tipName").textContent = state.lang === "ar" && it.name_ar ? it.name_ar : it.name;
     $("#tipDesc").textContent = it.desc || "";
     $("#tipLink").setAttribute("href", it.target || "#work");
     tip.classList.add("on");
@@ -222,6 +223,18 @@
   function hideTip() { orbitPaused = null; $("#orbitTip").classList.remove("on"); }
 
   /* ---------- filters + works ---------- */
+  function tagLabel(t) {
+    const map = { "Long-Form Video": "فيديو طويل", "Short-Form Content": "محتوى قصير" };
+    if (map[t]) return map[t];
+    const p = state.projects.find((x) => x.category === t && x.category_ar);
+    return p ? p.category_ar : t;
+  }
+  function catLabel(c) {
+    if (state.lang !== "ar") return c;
+    if (c === "All") return "الكل";
+    const p = state.projects.find((x) => x.category === c && x.category_ar);
+    return p ? p.category_ar : c;
+  }
   function categories() {
     const set = new Set();
     state.projects.forEach((p) => set.add(p.category));
@@ -235,7 +248,7 @@
       b.className = "chip" + (c === state.filter ? " is-on" : "");
       b.type = "button";
       b.dataset.cat = c;
-      b.textContent = c === "All" ? (state.lang === "ar" ? "الكل" : "All") : c;
+      b.textContent = catLabel(c);
       b.addEventListener("click", () => {
         state.filter = c;
         $$(".chip", host).forEach((x) => x.classList.toggle("is-on", x === b));
@@ -248,16 +261,17 @@
     const card = document.createElement("article");
     card.className = "card rv";
     card.dataset.id = p.id;
+    const ar = state.lang === "ar";
     const media = p.thumb
       ? `<img src="${p.thumb}" alt="${p.title}" width="800" height="500" loading="lazy" decoding="async">`
       : `<div class="card-poster"><div><b>${(p.title.split("—")[0] || p.title).trim()}</b><i>BRAND FILM</i></div></div>`;
     card.innerHTML = `
-      <div class="card-media">${media}<span class="card-cat">${p.category}</span></div>
+      <div class="card-media">${media}<span class="card-cat">${ar && p.category_ar ? p.category_ar : p.category}</span></div>
       <div class="card-body">
-        <h3>${p.title}</h3>
-        <p>${p.description}</p>
+        <h3>${ar && p.title_ar ? p.title_ar : p.title}</h3>
+        <p>${ar && p.description_ar ? p.description_ar : p.description}</p>
         <ul class="card-tools">${(p.software || []).map((s) => `<li>${s}</li>`).join("")}</ul>
-        <span class="card-watch">Watch project ${ICON.arrow}</span>
+        <span class="card-watch">${ar ? "شوف المشروع" : "Watch project"} ${ICON.arrow}</span>
       </div>`;
     card.addEventListener("click", () => openModal(p.id));
     card.tabIndex = 0;
@@ -654,6 +668,7 @@
     $("#langBtn").textContent = lang === "ar" ? "EN" : "ع";
     renderFilters();
     renderWorks();
+    renderOrbit();
     document.title = lang === "ar"
       ? "محمد عزيز — مونتير وموشن جرافيك"
       : "Mohammed Aziz — Video Editor & Motion Graphics Designer";
