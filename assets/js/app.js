@@ -124,7 +124,7 @@
     const host = $("#orbitItems");
     const items = state.skills.orbits || [];
     host.innerHTML = "";
-    const rings = [{ r: 0.22, size: 58, speed: 26 }, { r: 0.35, size: 50, speed: 34 }, { r: 0.47, size: 44, speed: 44 }];
+    const rings = [{ r: 0.5, size: 62, speed: 26 }, { r: 0.75, size: 54, speed: 34 }, { r: 1.0, size: 46, speed: 44 }];
     const perRing = Math.ceil(items.length / rings.length);
     items.forEach((it, i) => {
       const ring = rings[Math.min(rings.length - 1, Math.floor(i / perRing))];
@@ -160,8 +160,9 @@
       const o = el._orbit; if (!o) return;
       const slow = orbitPaused === el ? 0.12 : 1;
       o.angle += (dt * 0.00011 * (26 / o.ring.speed)) * slow;
-      const x = Math.cos(o.angle) * base * o.ring.r * 2;
-      const y = Math.sin(o.angle) * base * o.ring.r * 1.35;
+      const rx = w / 2 - 44, ry = h / 2 - 44;
+      const x = Math.cos(o.angle) * rx * o.ring.r;
+      const y = Math.sin(o.angle) * ry * o.ring.r;
       el.style.setProperty("--x", x.toFixed(1) + "px");
       el.style.setProperty("--y", y.toFixed(1) + "px");
       el.style.zIndex = String(10 + Math.round(y));
