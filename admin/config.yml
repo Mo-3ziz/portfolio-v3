@@ -1,0 +1,167 @@
+backend:
+  name: github
+  repo: Mo-3ziz/portfolio-v3
+  branch: main
+  # Decap needs an OAuth handshake with GitHub. Until a proxy is set up,
+  # see admin/README.md — it is a 10-minute one-off step.
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "assets/img"
+public_folder: "/assets/img"
+
+site_url: https://mo-3ziz.github.io/portfolio-v3/
+display_url: https://mo-3ziz.github.io/portfolio-v3/
+
+collections:
+  - name: settings
+    label: "Site settings"
+    files:
+      - name: site
+        label: "Identity & contact"
+        file: "content/settings.json"
+        format: json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: professional_name, label: Professional name, widget: string }
+          - { name: title, label: Job title, widget: string }
+          - { name: tagline, label: Hero headline, widget: string }
+          - { name: tagline_sub, label: Hero subline, widget: string }
+          - { name: intro, label: Short intro, widget: text }
+          - { name: email, label: Email, widget: string }
+          - { name: whatsapp, label: WhatsApp number (digits only), widget: string }
+          - { name: photo, label: Portrait, widget: image, required: false }
+          - name: about
+            label: About
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body_1, label: Paragraph 1, widget: text }
+              - { name: body_2, label: Paragraph 2, widget: text }
+              - { name: body_3, label: Paragraph 3, widget: text }
+          - name: socials
+            label: Social links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Shown text, widget: string }
+              - { name: url, label: URL, widget: string }
+              - name: icon
+                label: Icon
+                widget: select
+                options: [mail, linkedin, whatsapp, behance, link]
+          - { name: form_endpoint, label: Form endpoint (optional), widget: string, required: false, hint: "Paste a Formspree/Getform URL to receive the contact form by email. Leave empty to open the visitor's mail app." }
+
+  - name: projects
+    label: "Projects"
+    files:
+      - name: list
+        label: "All projects"
+        file: "content/projects.json"
+        format: json
+        fields:
+          - name: items
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.title}} — {{fields.category}}"
+            fields:
+              - { name: id, label: ID (unique, no spaces), widget: string }
+              - { name: title, label: Title, widget: string }
+              - name: category
+                label: Category
+                widget: select
+                options:
+                  - Short-Form Content
+                  - Long-Form Video
+                  - Green Screen Editing
+                  - Sports & Fitness
+                  - Educational Content
+                  - Real Estate & Commercial
+                  - Religious & Documentary
+                  - Motion Graphics & Visual Design
+              - { name: tags, label: Tags, widget: list, required: false }
+              - { name: thumb, label: Thumbnail, widget: image, required: false }
+              - { name: video, label: Video URL (mp4), widget: string, required: false }
+              - { name: description, label: Short description, widget: text }
+              - { name: goal, label: Goal, widget: text, required: false }
+              - { name: role, label: My role, widget: text, required: false }
+              - { name: software, label: Software used, widget: list, required: false }
+              - { name: date, label: Date, widget: string, required: false }
+              - { name: featured, label: Featured, widget: boolean, default: false }
+              - { name: order, label: Display order, widget: number, default: 10 }
+
+  - name: services
+    label: "Services"
+    files:
+      - name: list
+        label: "All services"
+        file: "content/services.json"
+        format: json
+        fields:
+          - name: items
+            label: Services
+            label_singular: Service
+            widget: list
+            fields:
+              - { name: name, label: Service name, widget: string }
+              - { name: desc, label: Description, widget: text }
+              - name: icon
+                label: Icon
+                widget: select
+                options: [cut, phone, film, motion, type, ad, layers, play, chip]
+              - { name: order, label: Display order, widget: number, default: 10 }
+
+  - name: testimonials
+    label: "Testimonials"
+    files:
+      - name: list
+        label: "All testimonials"
+        file: "content/testimonials.json"
+        format: json
+        fields:
+          - name: items
+            label: Testimonials
+            label_singular: Testimonial
+            widget: list
+            fields:
+              - { name: name, label: Client name, widget: string }
+              - { name: role, label: Role, widget: string, required: false }
+              - { name: project, label: Project type, widget: string, required: false }
+              - { name: text, label: Testimonial, widget: text }
+              - { name: image, label: Photo, widget: image, required: false }
+
+  - name: skills
+    label: "Skills & workflow"
+    files:
+      - name: list
+        label: "Tools, engineering, workflow, orbit"
+        file: "content/skills.json"
+        format: json
+        fields:
+          - name: software
+            label: Software
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: short, label: Badge (2 letters), widget: string }
+              - { name: color, label: Badge colour, widget: string, required: false }
+          - { name: engineering, label: Engineering background, widget: list, required: false }
+          - name: workflow
+            label: Workflow stages
+            widget: list
+            fields:
+              - { name: n, label: Number, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: desc, label: Description, widget: text }
+          - name: orbits
+            label: Orbit items
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: desc, label: Description, widget: string }
+              - { name: target, label: "Link target (#work, #services, #skills)", widget: string }
+              - name: icon
+                label: Icon
+                widget: select
+                options: [cut, phone, film, motion, type, ad, layers, play, chip]
